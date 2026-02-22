@@ -1,0 +1,175 @@
+:root {
+  --bg-1: #f8f2e2;
+  --bg-2: #dbf0ef;
+  --panel: rgba(255, 255, 255, 0.87);
+  --ink: #1f2530;
+  --muted: #496269;
+  --accent: #0b7d74;
+  --accent-2: #da5c2c;
+  --border: rgba(31, 37, 48, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 15% 15%, rgba(218, 92, 44, 0.28), transparent 35%),
+    radial-gradient(circle at 85% 20%, rgba(11, 125, 116, 0.28), transparent 30%),
+    linear-gradient(150deg, var(--bg-1), var(--bg-2));
+  min-height: 100vh;
+}
+
+.layout {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.2rem;
+  backdrop-filter: blur(6px);
+  animation: rise 280ms ease-out;
+}
+
+.hero h1 {
+  margin: 0 0 0.2rem;
+  letter-spacing: 0.02em;
+}
+
+.hero p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.controls form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.row {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.trace-base {
+  grid-template-columns: 1fr auto;
+  align-items: end;
+}
+
+.trace-base label {
+  grid-column: 1 / -1;
+}
+
+label,
+legend,
+span {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+input,
+select,
+button {
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  padding: 0.55rem 0.65rem;
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.submit,
+#new-trace {
+  background: linear-gradient(140deg, var(--accent), #0b919f);
+  border: none;
+  color: #fff;
+}
+
+#new-trace {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.flags {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.7rem;
+}
+
+.trace-preview {
+  border-left: 4px solid var(--accent-2);
+  padding-left: 0.8rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+pre {
+  margin: 0;
+  padding: 0.8rem;
+  background: #fbfcff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: auto;
+  font-family: "IBM Plex Mono", "Cascadia Mono", monospace;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.output h2,
+.history h2 {
+  margin: 0.35rem 0;
+  font-size: 1rem;
+}
+
+#history-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+#history-list li {
+  border-left: 3px solid var(--accent);
+  padding: 0.4rem 0.6rem;
+  background: rgba(11, 125, 116, 0.06);
+  font-family: "IBM Plex Mono", "Cascadia Mono", monospace;
+  font-size: 0.84rem;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero,
+  .output {
+    grid-column: span 2;
+  }
+}

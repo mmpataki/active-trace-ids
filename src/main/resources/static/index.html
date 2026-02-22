@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Active Trace-ID Calculator Demo</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main class="layout">
+  <section class="card hero">
+    <h1>Active Trace-ID Calculator</h1>
+    <p>Compose a trace id, toggle flags, and send a calculator request that demonstrates per-request debug logging.</p>
+  </section>
+
+  <section class="card controls">
+    <form id="calc-form">
+      <div class="row">
+        <label for="left">Left</label>
+        <input id="left" type="number" step="any" value="10">
+      </div>
+      <div class="row">
+        <label for="operator">Operator</label>
+        <select id="operator">
+          <option value="+">+</option>
+          <option value="-">-</option>
+          <option value="*">*</option>
+          <option value="/">/</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="right">Right</label>
+        <input id="right" type="number" step="any" value="2">
+      </div>
+      <div class="row trace-base">
+        <label for="trace-base">Base Trace ID</label>
+        <input id="trace-base" type="text" autocomplete="off">
+        <button type="button" id="new-trace">New</button>
+      </div>
+      <fieldset class="flags">
+        <legend>Flags</legend>
+        <label><input id="flag-l" type="checkbox"> <code>L</code> runtime debug logging</label>
+        <label><input id="flag-d" type="checkbox"> <code>D</code> debug binary routing marker</label>
+      </fieldset>
+      <div class="trace-preview">
+        <span>Built Trace ID</span>
+        <code id="trace-preview"></code>
+      </div>
+      <button class="submit" type="submit">Send Request</button>
+    </form>
+  </section>
+
+  <section class="card output">
+    <h2>Request</h2>
+    <pre id="request-json">No request sent yet.</pre>
+    <h2>cURL Preview</h2>
+    <pre id="curl-preview">No request sent yet.</pre>
+    <h2>Response</h2>
+    <pre id="response-json">No response yet.</pre>
+  </section>
+
+  <section class="card history">
+    <h2>History</h2>
+    <ul id="history-list"></ul>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
